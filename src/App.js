@@ -1,23 +1,29 @@
-import logo from './logo.svg';
 import './App.css';
+import Todolist from './Todolist';
+
+import { Mycontexte } from './Context/Mycontexte';
+import { useState } from 'react';
+
 
 function App() {
+    const [todos  , settodos ] = useState([
+        {id:1  , title:"قراءة كتب " , iscomplet:false , details:"قراءة "},
+        {id:2  , title:"انجاز مشروع متكامل " , iscomplet:false , details:"انجاز "},
+        {id:3  , title:"مشهدة حلقة ون بيس " , iscomplet:false , details:" مشهدة"}, ]
+       ) ; 
+  
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="App" >
+      <Mycontexte.Provider value={{todos , settodos}}>
+
+      <Todolist />
+
+      </Mycontexte.Provider>
+
+
+
+
+     
     </div>
   );
 }
