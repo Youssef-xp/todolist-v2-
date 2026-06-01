@@ -4,8 +4,8 @@ import Button from '@mui/material/Button';
 import ButtonGroup from '@mui/material/ButtonGroup';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
-import { v4 as uuidv4 } from 'uuid'; // يفضل استخدام مكتبة للـ ID أو Date.now()
 import Todo from './Todo';
+
 
 
 // context 
@@ -21,10 +21,11 @@ export default function Todolist() {
     const [error, setError] = useState(false); 
 
     // geting data from localstorage 
-    useEffect ( ()  => { 
-        const storagetodos =  JSON.parse(localStorage.getItem('todos'))
-        settodos(Array.isArray(storagetodos) ? storagetodos : [])
-    } , [])
+    useEffect(() => {
+        const storagetodos = JSON.parse(localStorage.getItem('todos'));
+        settodos(Array.isArray(storagetodos) ? storagetodos : []);
+    }, [settodos]);
+
 
    
 
