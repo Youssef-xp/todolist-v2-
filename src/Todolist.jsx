@@ -23,7 +23,7 @@ export default function Todolist() {
     // geting data from localstorage 
     useEffect ( ()  => { 
         const storagetodos =  JSON.parse(localStorage.getItem('todos'))
-        settodos(storagetodos)
+        settodos(Array.isArray(storagetodos) ? storagetodos : [])
     } , [])
 
    
